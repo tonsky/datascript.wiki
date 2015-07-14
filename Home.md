@@ -1,1 +1,1 @@
-Welcome to the datascript wiki!
+[Tips & tricks](https://github.com/tonsky/datascript/wiki/Tips-&-tricks)

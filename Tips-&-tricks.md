@@ -44,7 +44,7 @@ In **Clojure** use `datascript/data-readers`:
   "#datascript/DB {:schema {} :datoms[]}")
 ```
 
-In **ClojureScript** `#datascript/DB` handler is installed by default, just use
+In **ClojureScript** `#datascript/DB` handler is installed globally when using DataScript, so `read-string` just works:
 
 ```clj
 (cljs.reader/read-string "#datascript/DB {:schema {} :datoms[]}")
@@ -78,3 +78,23 @@ Until DataScript supports `not` clause, use a combination of `get-else` and `nil
                        [(nil? ?u)]]
               db)
 ```
+
+## Getting top 10 entities by some attribute
+
+If you have a big database and want to render 10 first posts on a page, instead of doing a query (which will have to materialize everything you have in a result set), use index directly:
+
+```clj
+(take 10 (d/datoms :avet :post/timestamp))
+```
+
+This will return 10 datoms with the smallest :post/timestamp value. You can then `(mapv :e ...)` to get their entity ids and pass them down to a query/`pull-many` call.
+
+Index is already sorted and stored in ascending order. `(take 10 ...)` will return 10 smallest values very fast.
+
+To get 10 biggest values, reverse the index:
+
+```clj
+(take 10 (reverse (d/datoms :avet :post/timestamp)))
+```
+
+Reverse return a special view on an index that allows walking it in the reverse direction. This operation is allocation free and about as fast as direct index walking.

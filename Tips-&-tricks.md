@@ -6,22 +6,36 @@ For example, following query will return all datoms from a DB which attribute ha
 
 ```clj
 (def schema
-  { :entry/id           {:db/unique :db.unique/identity}
+  { :entry/id           {:db/unique      :db.unique/identity}
     :entry/child        {:db/cardinality :db.cardinality/many
                          :db/valueType   :db.type/ref}
     :entry/first-child  {:db/valueType   :db.type/ref} })
     
-(def db (-> (ds/empty-db schema)
-            (ds/db-with [{:db/id 1,
-                          :entry/id "a",
-                          :entry/child #{2 3},
-                          :entry/first-child 2}])))
+(def db (-> (datascript/empty-db schema)
+            (datascript/db-with [[:db/add 1 :entry/id "a"]
+                                 [:db/add 1 :entry/child 2]
+                                 [:db/add 1 :entry/child 3]
+                                 [:db/add 1 :entry/first-child 2]])))
 
-(d/q '[:find ?entity ?attr ?value
-       :in $ [[?attr [[?aprop ?avalue] ...]] ...]
-       :where [(= ?avalue :db.cardinality/many)]
-              [?entity ?attr ?value]]
-      db (:schema db))
+(datascript/q '[:find ?entity ?attr ?value
+                :in $ [[?attr [[?aprop ?avalue] ...]] ...]
+                :where [(= ?avalue :db.cardinality/many)]
+                       [?entity ?attr ?value]]
+              db (:schema db))
 
 => #{[1 :entry/child 3] [1 :entry/child 2]}
+```
+
+## EDN serialization
+
+DataScript DB support EDN serialization natively:
+
+```clj
+(pr-str (datascript/empty-db)) => "#datascript/DB {:schema {} :datoms[]}"
+```
+
+Do read database from a reader, use `datascript/data-readers`:
+
+```clj
+(clojure.edn/read-string {:readers datascript/data-readers} "#datascript/DB {:schema {} :datoms[]}")
 ```

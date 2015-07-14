@@ -66,3 +66,15 @@ In **ClojureScript** `#datascript/DB` handler is installed by default, just use
             entity (d/entity db eid)]
         (= "Ivan" (:person/name entity))))))
 ```
+
+## Querying on a missing attribute
+
+Until DataScript supports `not` clause, use a combination of `get-else` and `nil?` predicate to find out entities which _do not have_ some attribute:
+
+```clj
+(datascript/q '[:find ?e
+                :where [?e :document/id _]
+                       [(get-else $ ?e :document/users nil) ?u]
+                       [(nil? ?u)]]
+              db)
+```

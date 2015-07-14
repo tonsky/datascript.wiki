@@ -1,4 +1,4 @@
-# Querying a schema
+## Querying a schema
 
 Unlike Datomic, in DataScript schema is just a map kept separate from database datoms. It means you cannot query it as you would in Datomic, but you can query it just as any other collection. Use `[[?attr [[?aprop ?avalue] ...]] ...]` destructuring form to convert nested maps into a flat collection of facts.
 
@@ -34,8 +34,35 @@ DataScript DB support EDN serialization natively:
 (pr-str (datascript/empty-db)) => "#datascript/DB {:schema {} :datoms[]}"
 ```
 
-Do read database from a reader, use `datascript/data-readers`:
+Do read database from a reader,
+
+In **Clojure** use `datascript/data-readers`:
 
 ```clj
-(clojure.edn/read-string {:readers datascript/data-readers} "#datascript/DB {:schema {} :datoms[]}")
+(clojure.edn/read-string
+  {:readers datascript/data-readers}
+  "#datascript/DB {:schema {} :datoms[]}")
+```
+
+In **ClojureScript** `#datascript/DB` handler is installed by default, just use
+
+```clj
+(cljs.reader/read-string "#datascript/DB {:schema {} :datoms[]}")
+```
+
+## Filtering database entities
+
+`datascript/filter` filters individual datoms, but what if you want to keep whole entities? For example, you want to filter a DB leaving out only persons whose name is `"Ivan"`:
+
+```clj
+(d/filter db
+  (fn [db datom]
+    (or
+      ;; leaving all datoms that are not about :person/* as-is
+      (not= "person" (namespace (:a datom)))
+      ;; for :person/* attributes take entity id
+      ;; and check :person/name on that entity using db value
+      (let [eid    (:e datom)
+            entity (d/entity db eid)]
+        (= "Ivan" (:person/name entity))))))
 ```

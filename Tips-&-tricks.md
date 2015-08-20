@@ -1,3 +1,47 @@
+## Representing enums
+
+As of 0.11.6, DataScript does not support idents (this may change in the future). Instead, if you need to represent enums, use keywords as values. E.g. instead of
+
+```clj
+;; setting attribute type to reference
+@(datomic.api/transact conn [[:db/add &lt;attr> :db/valueType :db.type/ref]])
+
+;; registering enum value
+@(datomic.api/transact conn [[:db/add #db/id[:db.part/db] :db/ident :some-enum-value]])
+
+;; transacting data
+@(datomic.api/transact conn [[:db/add &lt;eid> &lt;attr> :some-enum-value]])
+```
+
+just do
+
+```clj
+(datascript/transact! conn [[:db/add &lt;eid> &lt;attr> :some-enum-value]])
+```
+
+## Referencing entities via ident codes
+
+Sometimes you may need idents anyway. Say, you want to transparently stream Datomic data to client without any additional conversion. Or you want to specify `:db/ident` on some special entities and reference them in transactions later.
+
+At the moment, you can create `:db/ident` as a regular attribute on your own, and reference special entities with idents via lookup refs:
+
+```clj
+;; registering in schema
+(def schema {:db/ident {:db/unique :db.unique/identity}})
+
+;; specifying ident on an entity
+(datascript/transact! conn [[:db/add &lt;eid> :db/ident :unique-key]])
+
+;; looking up entity by ident value
+(datascript/entity @conn [:db/ident :unique-key])
+
+(datascript/transact! conn [[:db/add [:db/ident :unique-key] &lt;attr> &lt;value>]])
+
+(datascript/q '[:find ?a ?v
+                :where [[:db/ident :unique-key] ?a ?v]]
+               @conn)
+```
+
 ## Querying a schema
 
 Unlike Datomic, in DataScript schema is just a map kept separate from database datoms. It means you cannot query it as you would in Datomic, but you can query it just as any other collection. Use `[[?attr [[?aprop ?avalue] ...]] ...]` destructuring form to convert nested maps into a flat collection of facts.

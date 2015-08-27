@@ -42,34 +42,6 @@ At the moment, you can create `:db/ident` as a regular attribute on your own, an
                @conn)
 ```
 
-## Querying a schema
-
-Unlike Datomic, in DataScript schema is just a map kept separate from database datoms. It means you cannot query it as you would in Datomic, but you can query it just as any other collection. Use `[[?attr [[?aprop ?avalue] ...]] ...]` destructuring form to convert nested maps into a flat collection of facts.
-
-For example, following query will return all datoms from a DB which attribute has cardinality many:
-
-```clj
-(def schema
-  { :entry/id           {:db/unique      :db.unique/identity}
-    :entry/child        {:db/cardinality :db.cardinality/many
-                         :db/valueType   :db.type/ref}
-    :entry/first-child  {:db/valueType   :db.type/ref} })
-    
-(def db (-> (datascript/empty-db schema)
-            (datascript/db-with [[:db/add 1 :entry/id "a"]
-                                 [:db/add 1 :entry/child 2]
-                                 [:db/add 1 :entry/child 3]
-                                 [:db/add 1 :entry/first-child 2]])))
-
-(datascript/q '[:find ?entity ?attr ?value
-                :in $ [[?attr [[?aprop ?avalue] ...]] ...]
-                :where [(= ?avalue :db.cardinality/many)]
-                       [?entity ?attr ?value]]
-              db (:schema db))
-
-=> #{[1 :entry/child 3] [1 :entry/child 2]}
-```
-
 ## EDN serialization
 
 DataScript DB support EDN serialization natively:
@@ -142,3 +114,93 @@ To get 10 biggest values, reverse the index:
 ```
 
 Reverse return a special view on an index that allows walking it in the reverse direction. This operation is allocation free and about as fast as direct index walking.
+
+## Preserving order
+
+DataScript makes it easy to store unordered data. If you need to keep order, you have several options.
+
+By convention `:db.cardinality/many` attributes are unordered. Sorting datoms by transaction id will give you insertion order:
+
+```clj
+;; schema
+{ :aliases { :db/cardinality :db.cardinality/many } }
+
+;; query
+(->>
+  (datascript/q '[:find ?v ?tx
+                  :in $ ?e
+                  :where [?e :aliases ?v ?tx]]
+                 db eid)
+  (sort-by second)
+  (map first))
+
+;; index lookup
+(->> (d/datoms :aevt eid :aliases)
+     (sort-by :tx)
+     (map :v))
+```
+
+You can store vector of values as a `:db.cardinality/one` value. Because it will be just a single value, you can keep inside any structure you want, including order:
+
+```clj
+;; schema
+{ :aliases { :db/cardinality :db.cardinality/one } }
+
+;; transaction
+(d/transact! conn [[:db/add eid :aliases ["X" "Y" "Z"]]])
+
+;; entity lookup
+(:aliases (d/entity @conn eid)) ;; => ["X" "Y" "Z"]
+```
+
+You can introduce attribute you want to sort by, and store references in an `:db.cardinality/many` attribute:
+
+```clj
+;; schema
+{ :aliases { :db/cardinality :db.cardinality/many
+             :db/valueType   :db.type/ref } }
+
+;; transaction
+(d/transact! conn [{:db/id eid
+                    :aliases [-1 -2 -3]}
+                   {:db/id -1, :name "X", :order 3}
+                   {:db/id -2, :name "Y", :order 7}
+                   {:db/id -3, :name "Z", :order 1})
+
+;; query
+(->>
+  (datascript/q ‘[:find [(pull ?a [:name :order]) ...]
+                  :in   $ ?e
+                  :where [?e :aliases ?a]
+                 db eid)
+  (sort-by :order)
+  (map :name))
+```
+
+## Querying a schema
+
+Unlike Datomic, in DataScript schema is just a map kept separate from database datoms. It means you cannot query it as you would in Datomic, but you can query it just as any other collection. Use `[[?attr [[?aprop ?avalue] ...]] ...]` destructuring form to convert nested maps into a flat collection of facts.
+
+For example, following query will return all datoms from a DB which attribute has cardinality many:
+
+```clj
+(def schema
+  { :entry/id           {:db/unique      :db.unique/identity}
+    :entry/child        {:db/cardinality :db.cardinality/many
+                         :db/valueType   :db.type/ref}
+    :entry/first-child  {:db/valueType   :db.type/ref} })
+    
+(def db (-> (datascript/empty-db schema)
+            (datascript/db-with [[:db/add 1 :entry/id "a"]
+                                 [:db/add 1 :entry/child 2]
+                                 [:db/add 1 :entry/child 3]
+                                 [:db/add 1 :entry/first-child 2]])))
+
+(datascript/q '[:find ?entity ?attr ?value
+                :in $ [[?attr [[?aprop ?avalue] ...]] ...]
+                :where [(= ?avalue :db.cardinality/many)]
+                       [?entity ?attr ?value]]
+              db (:schema db))
+
+=> #{[1 :entry/child 3] [1 :entry/child 2]}
+```

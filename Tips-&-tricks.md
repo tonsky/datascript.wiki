@@ -66,6 +66,10 @@ In **ClojureScript** `#datascript/DB` handler is installed globally when using D
 (cljs.reader/read-string "#datascript/DB {:schema {} :datoms[]}")
 ```
 
+## Transit serialization
+
+See [datascript-transit](https://github.com/tonsky/datascript-transit)
+
 ## Filtering database entities
 
 `datascript/filter` filters individual datoms, but what if you want to keep whole entities? For example, you want to filter a DB leaving out only persons whose name is `"Ivan"`:

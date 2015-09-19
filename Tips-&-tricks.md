@@ -1,6 +1,8 @@
+*In all examples below assuming DataScript version `0.13.0` or newer aliased to `d`*
+
 ## Representing enums
 
-As of 0.11.6, DataScript does not support idents (this may change in the future). Instead, if you need to represent enums, use keywords as values. E.g. instead of
+As of 0.13.0, DataScript does not support idents (this may change in the future). Instead, if you need to represent enums, use keywords as values. E.g. instead of
 
 ```clj
 ;; setting attribute type to reference
@@ -16,7 +18,7 @@ As of 0.11.6, DataScript does not support idents (this may change in the future)
 just do
 
 ```clj
-(datascript/transact! conn [[:db/add &lt;eid> &lt;attr> :some-enum-value]])
+(d/transact! conn [[:db/add &lt;eid> &lt;attr> :some-enum-value]])
 ```
 
 ## Referencing entities via ident codes
@@ -30,16 +32,16 @@ At the moment, you can create `:db/ident` as a regular attribute on your own, an
 (def schema {:db/ident {:db/unique :db.unique/identity}})
 
 ;; specifying ident on an entity
-(datascript/transact! conn [[:db/add &lt;eid> :db/ident :unique-key]])
+(d/transact! conn [[:db/add &lt;eid> :db/ident :unique-key]])
 
 ;; looking up entity by ident value
-(datascript/entity @conn [:db/ident :unique-key])
+(d/entity @conn [:db/ident :unique-key])
 
-(datascript/transact! conn [[:db/add [:db/ident :unique-key] &lt;attr> &lt;value>]])
+(d/transact! conn [[:db/add [:db/ident :unique-key] &lt;attr> &lt;value>]])
 
-(datascript/q '[:find ?a ?v
-                :where [[:db/ident :unique-key] ?a ?v]]
-               @conn)
+(d/q '[:find ?a ?v
+       :where [[:db/ident :unique-key] ?a ?v]]
+     @conn)
 ```
 
 ## EDN serialization
@@ -47,16 +49,16 @@ At the moment, you can create `:db/ident` as a regular attribute on your own, an
 DataScript DB support EDN serialization natively:
 
 ```clj
-(pr-str (datascript/empty-db)) => "#datascript/DB {:schema {} :datoms[]}"
+(pr-str (d/empty-db)) => "#datascript/DB {:schema {} :datoms[]}"
 ```
 
 Do read database from a reader,
 
-In **Clojure** use `datascript/data-readers`:
+In **Clojure** use `datascript.core/data-readers`:
 
 ```clj
 (clojure.edn/read-string
-  {:readers datascript/data-readers}
+  {:readers d/data-readers}
   "#datascript/DB {:schema {} :datoms[]}")
 ```
 
@@ -72,7 +74,7 @@ See [datascript-transit](https://github.com/tonsky/datascript-transit)
 
 ## Filtering database entities
 
-`datascript/filter` filters individual datoms, but what if you want to keep whole entities? For example, you want to filter a DB leaving out only persons whose name is `"Ivan"`:
+`datascript.core/filter` filters individual datoms, but what if you want to keep whole entities? For example, you want to filter a DB leaving out only persons whose name is `"Ivan"`:
 
 ```clj
 (d/filter db
@@ -92,11 +94,11 @@ See [datascript-transit](https://github.com/tonsky/datascript-transit)
 Until DataScript supports `not` clause, use a combination of `get-else` and `nil?` predicate to find out entities which _do not have_ some attribute:
 
 ```clj
-(datascript/q '[:find ?e
-                :where [?e :document/id _]
-                       [(get-else $ ?e :document/users nil) ?u]
-                       [(nil? ?u)]]
-              db)
+(d/q '[:find ?e
+       :where [?e :document/id _]
+              [(get-else $ ?e :document/users nil) ?u]
+              [(nil? ?u)]]
+     db)
 ```
 
 ## Getting top 10 entities by some attribute
@@ -131,10 +133,10 @@ By convention `:db.cardinality/many` attributes are unordered. Sorting datoms by
 
 ;; query
 (->>
-  (datascript/q '[:find ?v ?tx
-                  :in $ ?e
-                  :where [?e :aliases ?v ?tx]]
-                 db eid)
+  (d/q '[:find ?v ?tx
+         :in $ ?e
+         :where [?e :aliases ?v ?tx]]
+       db eid)
   (sort-by second)
   (map first))
 
@@ -173,10 +175,10 @@ You can introduce attribute you want to sort by, and store references in an `:db
 
 ;; query
 (->>
-  (datascript/q ‘[:find [(pull ?a [:name :order]) ...]
-                  :in   $ ?e
-                  :where [?e :aliases ?a]
-                 db eid)
+  (d/q '[:find [(pull ?a [:name :order]) ...]
+         :in   $ ?e
+         :where [?e :aliases ?a]
+       db eid)
   (sort-by :order)
   (map :name))
 ```
@@ -194,17 +196,17 @@ For example, following query will return all datoms from a DB which attribute ha
                          :db/valueType   :db.type/ref}
     :entry/first-child  {:db/valueType   :db.type/ref} })
     
-(def db (-> (datascript/empty-db schema)
-            (datascript/db-with [[:db/add 1 :entry/id "a"]
-                                 [:db/add 1 :entry/child 2]
-                                 [:db/add 1 :entry/child 3]
-                                 [:db/add 1 :entry/first-child 2]])))
+(def db (-> (d/empty-db schema)
+            (d/db-with [[:db/add 1 :entry/id "a"]
+                        [:db/add 1 :entry/child 2]
+                        [:db/add 1 :entry/child 3]
+                        [:db/add 1 :entry/first-child 2]])))
 
-(datascript/q '[:find ?entity ?attr ?value
-                :in $ [[?attr [[?aprop ?avalue] ...]] ...]
-                :where [(= ?avalue :db.cardinality/many)]
-                       [?entity ?attr ?value]]
-              db (:schema db))
+(d/q '[:find ?entity ?attr ?value
+       :in $ [[?attr [[?aprop ?avalue] ...]] ...]
+       :where [(= ?avalue :db.cardinality/many)]
+              [?entity ?attr ?value]]
+     db (:schema db))
 
 => #{[1 :entry/child 3] [1 :entry/child 2]}
 ```

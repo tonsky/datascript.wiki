@@ -52,17 +52,17 @@ squuid_time_millis(uuid)
 
 ```js
 q // dq/q
-entity // de/entity
+entity(db eid)
 entity_db(entity)
 
-datom // db/datom
+datom(e a v tx added)
 
-pull dp/pull)
-pull_many dp/pull-many
+pull(db selector eid)
+pull_many(db selector eids)
 touch de/touch
 
-empty_db // db/empty-db
-init_db // db/init-db
+empty_db(schema)
+init_db(datoms schema)
 
 datom_QMARK_ // db/datom?
 db_QMARK_ // db/db?

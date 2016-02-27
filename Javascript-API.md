@@ -1,14 +1,6 @@
 Here an overview of the Datascript API exported for use from Javascript.
 
-`-` becomes `_`. Special characters such as `?` and `!` are [munged](http://stackoverflow.com/questions/22362540/internal-clojure-function-to-convert-non-alphanumeric-symbols-to-java-class-name) such that `assoc!` is compiled to `assoc_BANG_` and so on...
-
-```
-user=> (munge "assoc!")
-"assoc_BANG_"
-
-cljs.user=> (munge "q?")
-"q_QMARK_"
-```
+DataScript has a dedicated JS api, it’s better to use it. Here’s a lot of examples: [js tests](https://github.com/tonsky/datascript/blob/master/test/js/tests.js#L101)
 
 [js public API](https://github.com/tonsky/datascript/blob/master/src/datascript/js.cljs#L61)
 
@@ -48,7 +40,7 @@ squuid_time_millis(uuid)
 
 ### datascript.core
 
-[core](https://github.com/tonsky/datascript/blob/master/src/datascript/core.cljc)
+You can also use public [core](https://github.com/tonsky/datascript/blob/master/src/datascript/core.cljc) API directly, however this is NOT recommended.
 
 ```js
 q // dq/q

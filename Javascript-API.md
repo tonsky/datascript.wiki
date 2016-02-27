@@ -55,14 +55,14 @@ q // dq/q
 entity(db eid)
 entity_db(entity)
 
-datom(e a v tx added)
+datom(e, a, v, tx, added)
 
-pull(db selector eid)
-pull_many(db selector eids)
+pull(db, selector, eid)
+pull_many(db, selector, eids)
 touch de/touch
 
 empty_db(schema)
-init_db(datoms schema)
+init_db(datoms, schema)
 
 datom_QMARK_ // db/datom?
 db_QMARK_ // db/db?

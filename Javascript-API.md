@@ -12,6 +12,8 @@ cljs.user=> (munge "q?")
 
 [core](https://github.com/tonsky/datascript/blob/master/src/datascript/core.cljc)
 
+[js public API](https://github.com/tonsky/datascript/blob/master/src/datascript/js.cljs#L61)
+
 ### datascript.core
 
 ```js

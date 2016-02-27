@@ -15,24 +15,19 @@ entity(db, eid)
 
 touch // d/touch
 entity_db //   d/entity-db
-filter  // d/filter
+filter((db, pred)
 is_filtered // d/is-filtered
-
 create_conn(schema)
-conn_from_db // d/conn-from-db
-conn_from_datoms
+conn_from_db(db)
+conn_from_datoms(datoms, schema)
 db(conn)
-
 transact(conn, entities..., tx-meta)
 reset_conn(conn, db, tx-meta)
-listen // d/listen!
-
-unlisten // d/unlisten!
-
+listen(conn, callback)
+unlisten(conn, key)
 resolve_tempid(tempids, tempid)
 datoms(db, index, components)
 seek_datoms(db, index, components)
-
 index_range(db, attr, start end)
 squuid()
 squuid_time_millis(uuid)
@@ -59,36 +54,28 @@ init_db(datoms, schema)
 datom_QMARK_ // db/datom?
 db_QMARK_ // db/db?
 tx0 // db/tx0
-filter(db pred)
-with(db tx-data tx-meta)
+filter(db, pred)
+with(db, tx-data, tx-meta)
 db_with(db tx-data)
-datoms(db index c1 c2 c3 c4])
-seek_datoms(db index c1 c2 c3 c4)
+datoms(db, index [, c1, c2, c3, c4])
+seek_datoms(db, index, [c1, c2, c3, c4])
 
-index_range(db attr start end)
+index_range(db, attr, start, end)
 entid // db/entid
 
 conn_QMARK_(conn)
 conn_from_db(db)
-  (atom db :meta { :listeners (atom {}) }))
-
-conn_from_datoms(datoms schema)
-
+conn_from_datoms(datoms, schema)
 create_conn(schema)
-
-transact_BANG_(conn tx-data tx-meta)
-reset_conn!(conn db tx-meta)
-listen_BANG_(conn callback)
-listen_BANG_(conn key callback)
-
-unlisten_BANG_(conn key)
-tempid(part x)
-resolve_tempid(_db tempids tempid)
-
+transact_BANG_(conn, tx-data, tx-meta)
+reset_conn!(conn, db, tx-meta)
+listen_BANG_(conn, callback)
+listen_BANG_(conn, key, callback)
+unlisten_BANG_(conn, key)
+tempid(part, x)
+resolve_tempid(_db, tempids, tempid)
 db(conn)
-
-transact(conn tx-data tx-meta)
-
+transact(conn, tx-data, tx-meta)
 transact_async()
 squuid(msec)
 squuid_time_millis(uuid)

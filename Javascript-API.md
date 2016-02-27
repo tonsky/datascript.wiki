@@ -10,11 +10,45 @@ cljs.user=> (munge "q?")
 "q_QMARK_"
 ```
 
-[core](https://github.com/tonsky/datascript/blob/master/src/datascript/core.cljc)
-
 [js public API](https://github.com/tonsky/datascript/blob/master/src/datascript/js.cljs#L61)
 
+```js
+empty_db(schema)
+init_db(datoms..., schema)
+q(query, sources)
+pull(db pattern eid)
+pull_many(db, pattern, eids)
+db_with(db, entities)
+entity(db, eid)
+
+touch // d/touch
+entity_db //   d/entity-db
+filter  // d/filter
+is_filtered // d/is-filtered
+
+create_conn(schema)
+conn_from_db // d/conn-from-db
+conn_from_datoms
+db(conn)
+
+transact(conn, entities..., tx-meta)
+reset_conn(conn, db, tx-meta)
+listen // d/listen!
+
+unlisten // d/unlisten!
+
+resolve_tempid(tempids, tempid)
+datoms(db, index, components)
+seek_datoms(db, index, components)
+
+index_range(db, attr, start end)
+squuid()
+squuid_time_millis(uuid)
+```
+
 ### datascript.core
+
+[core](https://github.com/tonsky/datascript/blob/master/src/datascript/core.cljc)
 
 ```js
 q // dq/q

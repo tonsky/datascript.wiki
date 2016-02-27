@@ -8,15 +8,14 @@ DataScript has a dedicated JS API. Here’s a lot of examples: [js tests](https:
 empty_db(schema)
 init_db(datoms..., schema)
 q(query, sources)
-pull(db pattern eid)
+pull(db, pattern, eid)
 pull_many(db, pattern, eids)
 db_with(db, entities)
 entity(db, eid)
-
-touch // d/touch
-entity_db //   d/entity-db
-filter((db, pred)
-is_filtered // d/is-filtered
+touch(..)
+entity_db(..)
+filter(db, pred)
+is_filtered(..)
 create_conn(schema)
 conn_from_db(db)
 conn_from_datoms(datoms, schema)

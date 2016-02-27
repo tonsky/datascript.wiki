@@ -1,6 +1,14 @@
 Here an overview of the Datascript API exported for use from Javascript.
 
-`-` becomes `_`. What are the translation rule are for special characters such as `?` and `!` in method names?
+`-` becomes `_`. Special characters such as `?` and `!` are [munged](http://stackoverflow.com/questions/22362540/internal-clojure-function-to-convert-non-alphanumeric-symbols-to-java-class-name) such that `assoc!` is compiled to `assoc_BANG_` and so on...
+
+```
+user=> (munge "assoc!")
+"assoc_BANG_"
+
+cljs.user=> (munge "q?")
+"q_QMARK_"
+```
 
 [core](https://github.com/tonsky/datascript/blob/master/src/datascript/core.cljc)
 
@@ -20,19 +28,19 @@ touch de/touch
 empty_db // db/empty-db
 init_db // db/init-db
 
-datom? // db/datom?
-db? // db/db?
+datom_QMARK_ // db/datom?
+db_QMARK_ // db/db?
 tx0 // db/tx0
 filter(db pred)
 with(db tx-data tx-meta)
-db-with(db tx-data)
+db_with(db tx-data)
 datoms(db index c1 c2 c3 c4])
 seek_datoms(db index c1 c2 c3 c4)
 
 index_range(db attr start end)
 entid // db/entid
 
-conn?(conn)
+conn_QMARK_(conn)
 conn_from_db(db)
   (atom db :meta { :listeners (atom {}) }))
 
@@ -40,12 +48,12 @@ conn_from_datoms(datoms schema)
 
 create_conn(schema)
 
-transact!(conn tx-data tx-meta)
+transact_BANG_(conn tx-data tx-meta)
 reset_conn!(conn db tx-meta)
-listen!(conn callback)
-listen!(conn key callback)
+listen_BANG_(conn callback)
+listen_BANG_(conn key callback)
 
-unlisten!(conn key)
+unlisten_BANG_(conn key)
 tempid(part x)
 resolve_tempid(_db tempids tempid)
 

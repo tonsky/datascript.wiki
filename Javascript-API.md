@@ -1,8 +1,8 @@
 Here an overview of the Datascript API exported for use from Javascript.
 
-DataScript has a dedicated JS api, it’s better to use it. Here’s a lot of examples: [js tests](https://github.com/tonsky/datascript/blob/master/test/js/tests.js#L101)
+DataScript has a dedicated JS API. Here’s a lot of examples: [js tests](https://github.com/tonsky/datascript/blob/master/test/js/tests.js#L101)
 
-[js public API](https://github.com/tonsky/datascript/blob/master/src/datascript/js.cljs#L61)
+### [js public API](https://github.com/tonsky/datascript/blob/master/src/datascript/js.cljs#L61)
 
 ```js
 empty_db(schema)

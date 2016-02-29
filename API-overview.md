@@ -5,6 +5,7 @@ A datom is a 4-tuple consisting of:
 - Value
 - Transaction ID
 
+The Entity ID, Attribute and Value for each datom must be provided. The transaction ID is generated.
 
 ### Setup
 

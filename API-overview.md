@@ -38,9 +38,7 @@ See [index tests](https://github.com/tonsky/datascript/blob/master/test/datascri
                (d/db-with [ [:db/add 1 :name "Petr"]
                             [:db/add 1 :age 44]
                             [:db/add 2 :name "Ivan"]
-                            [:db/add 2 :age 25]
-                            [:db/add 3 :name "Sergey"]
-                            [:db/add 3 :age 11] ]))]
+                            [:db/add 2 :age 25]]))]
   ))
 ```
 
@@ -86,11 +84,18 @@ For queries you can either use `d/q` or `q/pull` just like in Datomic.
 
 Datalog queries in-depth: [query](http://docs.datomic.com/query.html) and [pull](http://docs.datomic.com/pull.html)
 
-### d/q
+### Query 
+
+Database queries are performed via `d/q`, in the form `(d/q query db)` where the `query` is an escaped list such as:
+
+```cljs
+'[:find ?e
+  :where [?e :name]]
+```
 
 ```cljs
 ;; query
-(deftest test-joins
+(deftest test-where
   (let [db (-> (d/empty-db)
                (d/db-with [ { :db/id 1, :name  "Ivan", :age   15 }
                             { :db/id 2, :name  "Petr", :age   37 }
@@ -101,7 +106,29 @@ Datalog queries in-depth: [query](http://docs.datomic.com/query.html) and [pull]
            #{[1] [2] [3]}))
 ```
 
-### d/pull
+You can also use [parameterized queries](http://www.learndatalogtoday.org/chapter/3) using the special `in` form.
+Here we use `:in  [$ ?attr ?value]` to specify how parameters are passed in and then pass the parameters as the last arguments to `d/q` as `:name "Ivan"` where `:name` is inserted for `?attr` and `"Ivan"` for `?value`.
+
+```cljs
+(deftest test-q-in
+  (let [db (-> (d/empty-db)
+               (d/db-with [ { :db/id 1, :name  "Ivan", :age   15 }
+                            { :db/id 2, :name  "Petr", :age   37 }
+                            { :db/id 3, :name  "Ivan", :age   37 }]))
+        query '{:find  [?e]
+                :in    [$ ?attr ?value]
+                :where [[?e ?attr ?value]]}]
+    (is (= (d/q query db :name "Ivan")
+           #{[1] [3]}))
+ ```
+
+
+
+### Pull
+
+Pull is a declarative way to make hierarchical (and possibly nested) selections of information about entities. Pull applies a pattern to a collection of entities, building a map for each entity.
+
+Pull queries are performed using `d/pull` in the form: `(d/pull db query)`.
 
 ```cljs
 ;; define schema
@@ -153,5 +180,9 @@ Datalog queries in-depth: [query](http://docs.datomic.com/query.html) and [pull]
     (d/transact! conn [[:db/add 1 :name "Ivan"]])
 ```
 
+### Upsert
+
+Upsert is used to insert/update data.
+See [upsert tests](https://github.com/tonsky/datascript/blob/master/test/datascript/test/upsert.cljc) for examples.
 
 More to follow...

@@ -30,9 +30,12 @@ A brief API overview (WIP)
 
 ## Queries
 
-For queries you can either use `d/q` or `q/pull` just like in Datomic
-- [query](http://docs.datomic.com/query.html) 
-- [pull](http://docs.datomic.com/pull.html)
+For queries you can either use `d/q` or `q/pull` just like in Datomic. 
+
+- [intro to queries](http://www.learndatalogtoday.org/chapter/1)
+- [parameterized queries](http://www.learndatalogtoday.org/chapter/3)
+- [more queries](http://www.learndatalogtoday.org/chapter/4)
+- Datalog queries in-depth: [query](http://docs.datomic.com/query.html) and [pull](http://docs.datomic.com/pull.html)
 
 ### d/q
 

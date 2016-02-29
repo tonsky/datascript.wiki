@@ -15,6 +15,24 @@ A brief API overview (WIP)
               (d/datom 1 :name "Ivan")})
 ```
 
+## Indexes
+
+When you create the database, you can use `:db/index` to create indexes for attributes, such as for `age` in this example: `{ :age  { :db/index true } }`. Then when you add atoms such as `[:db/add 1 :age 44]` they will be indexed accordingly. 
+
+See [index tests](https://github.com/tonsky/datascript/blob/master/test/datascript/test/index.cljc) for more examples.
+
+```cljs
+(deftest test-datom-index
+  (let [db (-> (d/empty-db { :age  { :db/index true } })
+               (d/db-with [ [:db/add 1 :name "Petr"]
+                            [:db/add 1 :age 44]
+                            [:db/add 2 :name "Ivan"]
+                            [:db/add 2 :age 25]
+                            [:db/add 3 :name "Sergey"]
+                            [:db/add 3 :age 11] ]))]
+  ))
+```
+
 ## Connect
 
 `d/create-conn` can be used to create a connection to a DB (or schema). 

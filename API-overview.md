@@ -183,6 +183,36 @@ Pull queries are performed using `d/pull` in the form: `(d/pull db query)`.
 ### Upsert
 
 Upsert is used to insert/update data.
+
 See [upsert tests](https://github.com/tonsky/datascript/blob/master/test/datascript/test/upsert.cljc) for examples.
 
-More to follow...
+```cljs
+(deftest test-upsert
+  (let [db (d/db-with (d/empty-db {:name  { :db/unique :db.unique/identity }
+                                   :email { :db/unique :db.unique/identity }})
+                      [{:db/id 1 :name "Ivan" :email "@1"}
+                       {:db/id 2 :name "Petr" :email "@2"}])
+        touched (fn [tx e] (into {} (d/touch (d/entity (:db-after tx) e))))
+        tempids (fn [tx] (dissoc (:tempids tx) :db/current-tx))]
+
+    (testing "upsert, no tempid"
+      (let [tx (d/with db [{:name "Ivan" :age 35}])]
+        (is (= (touched tx 1)
+               {:name "Ivan" :email "@1" :age 35}))
+        (is (= (tempids tx)
+               {}))))
+
+    (testing "upsert by 2 attrs, no tempid"
+      (let [tx (d/with db [{:name "Ivan" :email "@1" :age 35}])]
+        (is (= (touched tx 1)
+               {:name "Ivan" :email "@1" :age 35}))
+        (is (= (tempids tx)
+               {}))))
+    
+    (testing "upsert with tempid"
+      (let [tx (d/with db [{:db/id -1 :name "Ivan" :age 35}])]
+        (is (= (touched tx 1)
+               {:name "Ivan" :email "@1" :age 35}))
+        (is (= (tempids tx)
+               {-1 1}))))
+```

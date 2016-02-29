@@ -57,4 +57,27 @@ For queries you can either use `d/q` or `q/pull` just like in Datomic
          (d/pull test-db '[:name] 1)))
 ```
 
+## Connect
+
+`d/create-conn` can be used to create a connection to a DB (or schema). 
+
+```cljs
+(deftest test-conn
+  (let [conn (d/create-conn)]
+
+(deftest test-conn-schema
+  (let [conn (d/create-conn {:aka { :db/cardinality :db.cardinality/many }})]
+```
+
+## Transactions
+
+`d/transact!` is used to transact on a connection, such as adding new datoms via `db/add`
+
+```cljs
+(deftest test-transact!
+  (let [conn (d/create-conn {:aka { :db/cardinality :db.cardinality/many }})]
+    (d/transact! conn [[:db/add 1 :name "Ivan"]])
+```
+
+
 More to follow...

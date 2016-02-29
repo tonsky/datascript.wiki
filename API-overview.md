@@ -46,6 +46,23 @@ Examples taken from [conn tests](https://github.com/tonsky/datascript/blob/maste
   (let [conn (d/create-conn {:aka { :db/cardinality :db.cardinality/many }})]
 ```
 
+## Entities
+
+Entities are identified using `db/id` such as for the datom `{:db/id 1, :name "Ivan"}`.
+You can then get an entity by its identity, such as `1` using `(d/entity db 1)`.
+In the example below we store the entity in the local var `e` and then test the name of the entity with
+`(is (= (:name e) "Ivan"))`
+
+See [entity tests](https://github.com/tonsky/datascript/blob/master/test/datascript/test/entity.cljc) for more examples.
+
+```cljs
+(deftest test-entity
+  (let [db (-> (d/empty-db)
+               (d/db-with [{:db/id 1, :name "Ivan", :age 19}
+                           {:db/id 2, :name "Katerina", :sex "female"}]))
+        e  (d/entity db 1)]
+    (is (= (:name e) "Ivan"))
+```
 
 ## Queries
 

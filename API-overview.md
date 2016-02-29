@@ -15,6 +15,19 @@ A brief API overview (WIP)
               (d/datom 1 :name "Ivan")})
 ```
 
+## Connect
+
+`d/create-conn` can be used to create a connection to a DB (or schema). 
+
+```cljs
+(deftest test-conn
+  (let [conn (d/create-conn)]
+
+(deftest test-conn-schema
+  (let [conn (d/create-conn {:aka { :db/cardinality :db.cardinality/many }})]
+```
+
+
 ## Queries
 
 For queries you can either use `d/q` or `q/pull` just like in Datomic
@@ -55,18 +68,6 @@ For queries you can either use `d/q` or `q/pull` just like in Datomic
   (is (= {:name "Petr"}
          ;; make a pull query from test-db 
          (d/pull test-db '[:name] 1)))
-```
-
-## Connect
-
-`d/create-conn` can be used to create a connection to a DB (or schema). 
-
-```cljs
-(deftest test-conn
-  (let [conn (d/create-conn)]
-
-(deftest test-conn-schema
-  (let [conn (d/create-conn {:aka { :db/cardinality :db.cardinality/many }})]
 ```
 
 ## Transactions

@@ -1,6 +1,16 @@
-A brief API overview (WIP)
+The data model in both Datascript and Datomic is based around atomic facts called *datoms*. 
+A datom is a 4-tuple consisting of:
+- Entity ID
+- Attribute
+- Value
+- Transaction ID
+
 
 ### Setup
+
+To use Datascript, first require the namespaces you need such as `datascript.core` and `datascript.db` etc.
+Then optionally define your database [schema](http://docs.datomic.com/schema.html) and populate it with intial datoms using `d/datom` as shown below.
+
 
 ```cljs
 (ns ds.core

@@ -18,6 +18,7 @@ A brief API overview (WIP)
 ## Connect
 
 `d/create-conn` can be used to create a connection to a DB (or schema). 
+Examples taken from [conn tests](https://github.com/tonsky/datascript/blob/master/test/datascript/test/conn.cljc)  where you can find more usage examples.
 
 ```cljs
 (deftest test-conn

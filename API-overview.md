@@ -10,7 +10,7 @@ The Entity ID, Attribute and Value for each datom must be provided. The transact
 ### Setup
 
 To use Datascript, first require the namespaces you need such as `datascript.core` and `datascript.db` etc.
-Then optionally define your database [schema](http://docs.datomic.com/schema.html) and populate it with intial datoms using `d/datom` as shown below.
+Then optionally define your database [schema](http://docs.datomic.com/schema.html) and populate it with initial datoms using `d/datom` as shown below.
 
 
 ```cljs
@@ -26,6 +26,20 @@ Then optionally define your database [schema](http://docs.datomic.com/schema.htm
               (d/datom 1 :name "Ivan")})
 ```
 
+### Create Database
+
+Create an empty database with `d/empty-db` which can optionally take a schema. Then you can add datoms to the database using `d/db-with` that takes a list of transactions such as datoms added via `:db/add`.
+
+```cljs
+(def initial-data [[:db/add 1 :name "Petr"]
+                   [:db/add 1 :age 44]
+                   [:db/add 2 :name "Ivan"]
+                   [:db/add 2 :age 25]])
+(def test-db
+  (let [db (-> (d/empty-db)
+             (d/db-with initial data))]))
+```
+
 ## Indexes
 
 When you create the database, you can use `:db/index` to create indexes for attributes, such as for `age` in this example: `{ :age  { :db/index true } }`. Then when you add atoms such as `[:db/add 1 :age 44]` they will be indexed accordingly. 
@@ -34,11 +48,8 @@ See [index tests](https://github.com/tonsky/datascript/blob/master/test/datascri
 
 ```cljs
 (deftest test-datom-index
-  (let [db (-> (d/empty-db { :age  { :db/index true } })
-               (d/db-with [ [:db/add 1 :name "Petr"]
-                            [:db/add 1 :age 44]
-                            [:db/add 2 :name "Ivan"]
-                            [:db/add 2 :age 25]]))]
+  (let [db (-> (d/empty-db { :age { :db/index true }})
+               (d/db-with initial-data))]
   ))
 ```
 

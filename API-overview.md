@@ -15,7 +15,13 @@ A brief API overview (WIP)
               (d/datom 1 :name "Ivan")})
 ```
 
-### Queries
+## Queries
+
+For queries you can either use `d/q` or `q/pull` just like in Datomic
+- [query](http://docs.datomic.com/query.html) 
+- [pull](http://docs.datomic.com/pull.html)
+
+### d/q
 
 ```cljs
 ;; query
@@ -30,19 +36,25 @@ A brief API overview (WIP)
            #{[1] [2] [3]}))
 ```
 
-### Pull query
+### d/pull
 
 ```cljs
+;; define schema
 (def ^:private test-schema
   {:name   { :db/valueType :db.type/string }})
 
+;; datoms for DB
 (def test-datoms
   (->>
     [[1 :name  "Petr"]]))
 
+;; initialize db with datoms and schema
 (def ^:private test-db (d/init-db test-datoms test-schema))
 
 (deftest test-pull-attr-spec
   (is (= {:name "Petr"}
+         ;; make a pull query from test-db 
          (d/pull test-db '[:name] 1)))
 ```
+
+More to follow...

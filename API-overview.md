@@ -75,6 +75,27 @@ Datalog queries in-depth: [query](http://docs.datomic.com/query.html) and [pull]
          (d/pull test-db '[:name] 1)))
 ```
 
+## Filter
+
+`d/filter` can be used to filter a database, given a filter function such as `remove-pass` or `remove-ivan` as shown below.
+
+```cljs
+(deftest test-filter-db
+  (let [db (-> (d/empty-db {:aka { :db/cardinality :db.cardinality/many }})
+               (d/db-with [{:db/id 1
+                            :name  "Petr"
+                            :email "petya@spb.ru"
+                            :aka   ["I" "Great"]
+                            :password "<SECRET>"}
+
+        remove-pass (fn [_ datom] (not= :password (:a datom)))
+        remove-ivan (fn [_ datom] (not= 2 (:e datom)))
+
+      (d/filter db remove-pass) #{}
+      (d/filter db remove-ivan) #{["<SECRET>"] ["<UNKWOWN>"]}
+```
+
+
 ## Transactions
 
 `d/transact!` is used to transact on a connection, such as adding new datoms via `db/add`

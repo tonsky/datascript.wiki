@@ -1,6 +1,14 @@
 Here an overview of the Datascript API exported for use from Javascript.
 
-DataScript has a dedicated JS API. Here’s a lot of examples: [js tests](https://github.com/tonsky/datascript/blob/master/test/js/tests.js#L101)
+DataScript has a dedicated JS API. 
+
+Some examples:
+- [tests](https://github.com/tonsky/datascript/blob/master/test/js/tests.js#L101)
+
+[datascript-mori](https://github.com/typeetfunc/datascript-mori) contains some usage examples:
+
+- [basic usage](https://github.com/typeetfunc/datascript-mori/blob/master/release-js/test/onlyCljsApiUsage.spec.js)
+- [mori integration](https://github.com/typeetfunc/datascript-mori/blob/master/release-js/test/combineJsAndCljsApi.spec.js)
 
 ### [js public API](https://github.com/tonsky/datascript/blob/master/src/datascript/js.cljs#L61)
 

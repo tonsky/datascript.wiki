@@ -25,6 +25,10 @@ After that, there’s a short section explaining how DataScript is different:
 
 - https://github.com/tonsky/datascript#differences-from-datomic
 
+A good list of introduction resources dedicated to DataScript specifically is collected by [Kristian Mandrup](https://github.com/kristianmandrup) here:
+
+- https://github.com/kristianmandrup/datascript-tutorial
+
 A good idea might be to listen to a webinar where I write an app using most of DataScript features:
 
 - https://vimeo.com/114688970

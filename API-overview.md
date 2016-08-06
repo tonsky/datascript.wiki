@@ -1,9 +1,12 @@
-The data model in both Datascript and Datomic is based around atomic facts called *datoms*. 
-A datom is a 4-tuple consisting of:
+The data model in both Datascript and Datomic is based around atomic facts called [*datoms*](http://docs.datomic.com/glossary.html#sec-14).
+
+
+A datom is a 5-tuple consisting of:
 - Entity ID
 - Attribute
 - Value
 - Transaction ID
+- Whether the fact is being added or retracted
 
 The Entity ID, Attribute and Value for each datom must be provided. The transaction ID is generated.
 

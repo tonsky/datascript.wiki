@@ -210,3 +210,18 @@ For example, following query will return all datoms from a DB which attribute ha
 
 => #{[1 :entry/child 3] [1 :entry/child 2]}
 ```
+
+# Editing the schema
+
+During development it can be useful to change the schema while preserving the state of you datascript connections.
+
+```clojure
+(def schema {...})
+;; Global ds connection. The only one in the app.
+(defonce conn (d/create-conn schema))
+;; We update to a new schema on the fly:
+(when-not (= schema (:schema @conn))
+  (set! conn (d/conn-from-datoms (d/datoms @conn :eavt) schema)))
+```
+
+See also [this issue for its limitations.](https://github.com/tonsky/datascript/issues/174).

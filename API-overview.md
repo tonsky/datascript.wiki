@@ -40,7 +40,7 @@ Create an empty database with `d/empty-db` which can optionally take a schema. T
                    [:db/add 2 :age 25]])
 (def test-db
   (let [db (-> (d/empty-db)
-             (d/db-with initial data))]))
+             (d/db-with initial-data))]))
 ```
 
 ## Indexes

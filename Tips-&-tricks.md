@@ -6,19 +6,19 @@ As of 0.13.0, DataScript does not support idents (this may change in the future)
 
 ```clj
 ;; setting attribute type to reference
-@(datomic.api/transact conn [[:db/add &lt;attr> :db/valueType :db.type/ref]])
+@(datomic.api/transact conn [[:db/add <attr> :db/valueType :db.type/ref]])
 
 ;; registering enum value
 @(datomic.api/transact conn [[:db/add #db/id[:db.part/db] :db/ident :some-enum-value]])
 
 ;; transacting data
-@(datomic.api/transact conn [[:db/add &lt;eid> &lt;attr> :some-enum-value]])
+@(datomic.api/transact conn [[:db/add <eid> <attr> :some-enum-value]])
 ```
 
 just do
 
 ```clj
-(d/transact! conn [[:db/add &lt;eid> &lt;attr> :some-enum-value]])
+(d/transact! conn [[:db/add <eid> <attr> :some-enum-value]])
 ```
 
 ## Referencing entities via ident codes
@@ -32,12 +32,12 @@ At the moment, you can create `:db/ident` as a regular attribute on your own, an
 (def schema {:db/ident {:db/unique :db.unique/identity}})
 
 ;; specifying ident on an entity
-(d/transact! conn [[:db/add &lt;eid> :db/ident :unique-key]])
+(d/transact! conn [[:db/add <eid> :db/ident :unique-key]])
 
 ;; looking up entity by ident value
 (d/entity @conn [:db/ident :unique-key])
 
-(d/transact! conn [[:db/add [:db/ident :unique-key] &lt;attr> &lt;value>]])
+(d/transact! conn [[:db/add [:db/ident :unique-key] <attr> <value>]])
 
 (d/q '[:find ?a ?v
        :where [[:db/ident :unique-key] ?a ?v]]

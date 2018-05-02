@@ -68,6 +68,17 @@ In **ClojureScript** `#datascript/DB` handler is installed globally when using D
 (cljs.reader/read-string "#datascript/DB {:schema {} :datoms[]}")
 ```
 
+Once the db is read, load it into a connection with `d/conn-from-db`. A round-trip on the JVM would look like this.
+
+```clj
+(def read-db #(clojure.edn/read-string {:readers datascript.core/data-readers} %))
+(def conn (-> (d/create-conn {})
+              d/db
+              pr-str
+              read-db
+              d/conn-from-db)
+```
+
 ## Transit serialization
 
 See [datascript-transit](https://github.com/tonsky/datascript-transit)

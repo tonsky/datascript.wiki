@@ -89,7 +89,7 @@ See [entity tests](https://github.com/tonsky/datascript/blob/master/test/datascr
 
 ## Queries
 
-For queries you can either use `d/q` or `q/pull` just like in Datomic. 
+For queries you can either use `d/q` or `d/pull` just like in Datomic. 
 
 - [intro to queries](http://www.learndatalogtoday.org/chapter/1)
 - [data patterns](http://www.learndatalogtoday.org/chapter/2)

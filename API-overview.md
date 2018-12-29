@@ -1,4 +1,4 @@
-The data model in both Datascript and Datomic is based around atomic facts called [*datoms*](http://docs.datomic.com/glossary.html#sec-14).
+The data model in both Datascript and Datomic is based around atomic facts called [*datoms*](https://docs.datomic.com/on-prem/glossary.html#datom).
 
 
 A datom is a 5-tuple consisting of:

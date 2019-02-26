@@ -231,7 +231,7 @@ During development it can be useful to change the schema while preserving the st
 (defonce conn (d/create-conn schema))
 ;; We update to a new schema on the fly:
 (when-not (= schema (:schema @conn))
-  (set! conn (d/conn-from-datoms (d/datoms @conn :eavt) schema)))
+  (reset! conn (d/conn-from-datoms (d/datoms @conn :eavt) schema)))
 ```
 
 See also [this issue for its limitations.](https://github.com/tonsky/datascript/issues/174).

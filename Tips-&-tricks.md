@@ -235,3 +235,26 @@ During development it can be useful to change the schema while preserving the st
 ```
 
 See also [this issue for its limitations.](https://github.com/tonsky/datascript/issues/174).
+
+
+# Externs and Shadow-cljs 
+There are situations where you will find queries running find under dev but curiously failing under :advanced compilations mode. 
+For example:
+````clojure
+(defn eventsearch [attribute ds]
+  (d/q '[:find [?e ...]
+         :in $ ?attribute
+         :where
+          [?e ?attribute] 
+          [?e :event/active true]] ds attribute))
+)
+
+````
+This will fail under advanced compilations. To fix it you can either hard-code the ?attribute to whatever you really wanted there or you can add the datascript externs to your shadow-cljs.edn file
+
+````clojure
+...
+ :compiler-options {:infer-externs :auto
+                      :externs ["datascript/externs.js"]} ;; <--- just add this in
+````
+This is related to issue #298 and #310 

@@ -25,3 +25,11 @@ You must use vectors within a vector even in the case of a single retract statem
 
 See this [issue 324](https://github.com/tonsky/datascript/issues/324) for more information on a real use case.
 
+#### Using Non :db/id attributes in your retracts
+You can also have non :db/id attributes in the retract statement but they need to marked as :b/unique so as not to get an error: Lookup ref attribute should be marked as :db/unique: [:contact/email "janet.lansdale@google.com"]
+
+````clojure 
+[[:db/retract 63 :event/contacts [:contact/email "janet.lansdale@google.com"]] [:db/retract 63 :event/contacts [:contact/email "nina@gmail.com"]]]
+````
+
+

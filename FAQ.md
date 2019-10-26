@@ -23,3 +23,5 @@ If you want to submit multiple retractions just add more vectors with more value
 This will remove two entities :db/id 55 and :db/id 56 from the cardinality/many called :event/contacts
 You must use vectors within a vector even in the case of a single retract statement. 
 
+See this [issue 324](https://github.com/tonsky/datascript/issues/324) for more information on a real use case.
+

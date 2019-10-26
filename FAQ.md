@@ -5,3 +5,21 @@ There are no performance differences, since `transact!` uses `db-with` internall
 ## How is equality treated when comparing entities?
 
 Entity equality only checks if the entity ids (`eid`) is the same of two given entities. It does not looks if they're from the same database or even database version. This is efficient since otherwise an entire walk on the database could happen (which could be extremely expensive)
+
+## How do you handle de-referencing entities in a cardinality/many ?
+Datascript does not provide any kind of automated handling of retracting datoms that need to be removed from a cardinality/many. 
+
+#### General approach for removing such datoms
+Calling transact! with something like : 
+````clojure
+[[:db/retract 63 :event/contacts 56]] 
+````
+works and does retract that datom 56 for the entity id 63. This is the single datom removal. 
+
+If you want to submit multiple retractions just add more vectors with more values like so:
+````clojure
+[[:db/retract 63 :event/contacts 56][:db/retract 63 :event/contacts 55]] 
+````
+This will remove two entities :db/id 55 and :db/id 56 from the cardinality/many called :event/contacts
+You must use vectors within a vector even in the case of a single retract statement. 
+

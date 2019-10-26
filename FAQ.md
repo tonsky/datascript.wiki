@@ -31,6 +31,6 @@ You can also have non :db/id attributes in the retract statement but they need t
 ````clojure 
 [[:db/retract 63 :event/contacts [:contact/email "janet.lansdale@google.com"]] [:db/retract 63 :event/contacts [:contact/email "nina@gmail.com"]]]
 ````
-@markbastian has some fantastic examples including retractions at the [datascript/playground](https://github.com/markbastian/datascript-playground)
+Mark Bastian has some fantastic examples including retractions at the [datascript/playground](https://github.com/markbastian/datascript-playground)
 
 

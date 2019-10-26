@@ -14,9 +14,9 @@ Calling transact! with something like :
 ````clojure
 [[:db/retract 63 :event/contacts 56]] 
 ````
-works and does retract that datom 56 for the entity id 63. This is the single datom removal. 
+works and does retract that datom 56 for the entity id 63. This is the single datom removal. The :event/contacts keyword refers to the entity attribute that is defined as cardinality/many. The entity id in the :db/retract keyword is the 'parent' entity id that contains the list.  
 
-If you want to submit multiple retractions just add more vectors with more values like so:
+If you want to submit multiple retractions just group each retract statement in the outer vector:
 ````clojure
 [[:db/retract 63 :event/contacts 56][:db/retract 63 :event/contacts 55]] 
 ````

@@ -253,7 +253,6 @@ For example:
 This will fail under advanced compilations. To fix it you can either hard-code the ?attribute to whatever you really wanted there or you can add the datascript externs to your shadow-cljs.edn file
 
 ````clojure
-...
 {:builds
  {:app
   {:target :browser

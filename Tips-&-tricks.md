@@ -254,7 +254,13 @@ This will fail under advanced compilations. To fix it you can either hard-code t
 
 ````clojure
 ...
- :compiler-options {:infer-externs :auto
+{:builds
+ {:app
+  {:target :browser
+   ,,,
+   :compiler-options {:infer-externs :auto
                       :externs ["datascript/externs.js"]} ;; <--- just add this in
+   ,,,
+   }}}
 ````
 This is related to issue #298 and #310 

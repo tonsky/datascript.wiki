@@ -25,22 +25,19 @@ just do
 
 Sometimes you may need idents anyway. Say, you want to transparently stream Datomic data to client without any additional conversion. Or you want to specify `:db/ident` on some special entities and reference them in transactions later.
 
-At the moment, you can create `:db/ident` as a regular attribute on your own, and reference special entities with idents via lookup refs:
+At the moment you can reference special entities with idents via the ident:
 
 ```clj
-;; registering in schema
-(def schema {:db/ident {:db/unique :db.unique/identity}})
-
 ;; specifying ident on an entity
 (d/transact! conn [[:db/add <eid> :db/ident :unique-key]])
 
 ;; looking up entity by ident value
-(d/entity @conn [:db/ident :unique-key])
+(d/entity @conn :unique-key])
 
-(d/transact! conn [[:db/add [:db/ident :unique-key] <attr> <value>]])
+(d/transact! conn [[:db/add :unique-key <attr> <value>]])
 
 (d/q '[:find ?a ?v
-       :where [[:db/ident :unique-key] ?a ?v]]
+       :where [:unique-key ?a ?v]]
      @conn)
 ```
 

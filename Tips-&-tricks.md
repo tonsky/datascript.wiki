@@ -99,7 +99,7 @@ See [datascript-transit](https://github.com/tonsky/datascript-transit)
 
 ## Querying on a missing attribute
 
-Until DataScript supports `not` clause, use a `missing?` predicate to find out entities which _do not have_ some attribute:
+DataScript does support a `not` clause but you can also use the `missing?` predicate to find out entities which _do not have_ some attribute:
 
 ```clj
 (d/q '[:find ?e

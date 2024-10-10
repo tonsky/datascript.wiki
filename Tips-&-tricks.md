@@ -1,4 +1,4 @@
-*In all examples below assuming DataScript version `0.13.0` or newer aliased to `d`*
+*In all examples below assuming DataScript version `0.17.1` or newer aliased to `d`*
 
 ## Representing enums
 

@@ -1,8 +1,8 @@
-*In all examples below assuming DataScript version `0.17.1` or newer aliased to `d`*
+*In all examples below assuming DataScript version `0.17.3` or newer aliased to `d`*
 
 ## Representing enums
 
-As of 0.13.0, DataScript does not support idents (this may change in the future). Instead, if you need to represent enums, use keywords as values. E.g. instead of
+As of 0.17.3, DataScript does not support idents (this may change in the future -- [issue to track](https://github.com/tonsky/datascript/issues/52)). Instead, if you need to represent enums, use keywords as values. E.g. instead of
 
 ```clj
 ;; setting attribute type to reference
